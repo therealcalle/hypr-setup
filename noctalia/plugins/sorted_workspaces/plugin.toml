@@ -1,0 +1,15 @@
+id = "hyprnew/sorted_workspaces"
+name = "Sorted Workspaces"
+version = "0.1.0"
+plugin_api = 54
+author = "hyprnew"
+description = "A numerically sorted Hyprland workspace overview."
+dependencies = ["hyprctl"]
+
+[[service]]
+id = "monitor"
+entry = "monitor.luau"
+
+[[widget]]
+id = "workspaces"
+entry = "workspaces.luau"

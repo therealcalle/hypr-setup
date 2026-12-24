@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=OpenRGB
+Comment=Control the configured motherboard and RAM lighting
+Icon=org.openrgb.OpenRGB
+StartupWMClass=openrgb
+TryExec=/usr/local/bin/hyprnew-openrgb
+Exec=/usr/local/bin/hyprnew-openrgb --gui
+Terminal=false
+Categories=Utility;

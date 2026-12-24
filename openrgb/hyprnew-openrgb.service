@@ -1,0 +1,7 @@
+[Unit]
+Description=Apply the saved RGB lighting in two passes
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/hyprnew-openrgb --apply
+TimeoutStartSec=90

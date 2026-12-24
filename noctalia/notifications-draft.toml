@@ -1,0 +1,12 @@
+[notification]
+scale = 0.9
+width = 360
+background_opacity = 0.92
+show_progress_bar = false
+max_visible = 3
+follow_focused_output = true
+offset_y = 16
+offset_x = 16
+
+[audio]
+enable_notification_sounds = false

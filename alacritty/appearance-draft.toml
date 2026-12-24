@@ -1,0 +1,6 @@
+[general]
+import = ["~/.config/alacritty/themes/noctalia.toml"]
+
+[window]
+opacity = 1.0
+padding = { x = 8, y = 8 }

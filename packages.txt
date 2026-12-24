@@ -1,0 +1,34 @@
+# Selected packages for the future installer, not a complete system package list.
+7zip
+alacritty
+bubblewrap
+discord
+fastfetch
+gnome-disk-utility
+greetd
+i2c-tools
+# AUR source package.
+input-remapper
+krita
+krita-plugin-gmic
+kseexpr
+libheif
+libmypaint
+libnotify
+nemo
+nemo-fileroller
+noctalia-greeter
+# Keep the RGB profile together with its matching OpenRGB.json color-order settings.
+openrgb
+papirus-icon-theme
+python-pyqt6
+qview
+spotify-launcher
+swash
+# AUR package for the official Microsoft build; keep default settings and extensions.
+visual-studio-code-bin
+vlc
+# Input Remapper's session keyboard-symbol cache.
+xorg-xmodmap
+# AUR package.
+zen-browser-bin

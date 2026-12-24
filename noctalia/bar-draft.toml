@@ -1,0 +1,90 @@
+[bar.default]
+scale = 1.0
+background_opacity = 0.50
+start = ["launcher", "rice_cpu", "rice_cpu_graph", "rice_cpu_temp", "rice_separator", "rice_gpu", "rice_gpu_graph", "rice_gpu_temp", "rice_separator", "rice_ram"]
+center = ["workspaces"]
+end = ["volume", "rice_separator", "clock", "rice_separator", "session"]
+
+[widget.clock]
+format = "{:%H:%M %a, %d. %b %y}"
+
+[widget.workspaces]
+style = "minimal"
+show_labels = true
+label_source = "id"
+monitors = ["DP-1", "DP-2", "DP-3", "HDMI-A-1", "*"]
+hide_when_empty = true
+focused_output_only = true
+capsule = false
+capsule_radius = 2.0
+active_pill_size = 1.2
+focused_color = "primary"
+occupied_color = "outline_variant"
+empty_color = "outline_variant"
+
+[widget.rice_separator]
+type = "text"
+text = "│"
+color = "#7a6f9680"
+font_scale = 0.8
+capsule = false
+interactive = false
+
+[widget.rice_cpu]
+type = "sysmon"
+stat = "cpu_usage"
+glyph = "cpu"
+show_glyph = true
+show_value = true
+visualization = "none"
+color = "secondary"
+
+[widget.rice_cpu_graph]
+type = "sysmon"
+stat = "cpu_usage"
+show_glyph = false
+show_value = false
+visualization = "graph"
+color = "secondary"
+
+[widget.rice_cpu_temp]
+type = "sysmon"
+stat = "cpu_temp"
+show_glyph = false
+show_value = true
+visualization = "none"
+color = "secondary"
+
+[widget.rice_gpu]
+type = "sysmon"
+stat = "gpu_usage"
+glyph = "gpu-usage"
+show_glyph = true
+show_value = true
+visualization = "none"
+color = "primary"
+
+[widget.rice_gpu_temp]
+type = "sysmon"
+stat = "gpu_temp"
+show_glyph = false
+show_value = true
+visualization = "none"
+color = "primary"
+
+[widget.rice_gpu_graph]
+type = "sysmon"
+stat = "gpu_usage"
+show_glyph = false
+show_value = false
+visualization = "graph"
+color = "primary"
+
+[widget.rice_ram]
+type = "sysmon"
+stat = "ram_pct"
+glyph = "device-sd-card"
+show_glyph = true
+show_value = true
+visualization = "graph"
+color = "tertiary"

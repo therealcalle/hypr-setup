@@ -1,0 +1,6 @@
+[shell.launcher]
+layout = "simple"
+categories = false
+compact = true
+show_icons = true
+app_grid = false

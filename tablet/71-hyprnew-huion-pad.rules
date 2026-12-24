@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_VENDOR_ID}=="256c", ENV{ID_MODEL_ID}=="006e", ATTRS{name}=="HUION Huion Monitor Pad", RUN+="/usr/local/libexec/hyprnew-repair-huion-pad /dev/input/%k"

@@ -1,0 +1,8 @@
+[accessibility]
+ui_scale = 1.1
+
+[shell]
+corner_radius_scale = 0.25
+
+[shell.panel]
+transparency_mode = "soft"

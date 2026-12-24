@@ -1,0 +1,39 @@
+# Merge appearance and clock settings; preserve existing auth and session configuration.
+[appearance]
+scheme = "Synced"
+hide_logo = true
+power_buttons_position = "bottom-right"
+scheme_selector_position = "hidden"
+theme_mode = "dark"
+corner_radius_scale = 0.25
+font_family = "Noto Sans"
+
+[appearance.palette]
+primary = "#b07cd8"
+on_primary = "#151020"
+secondary = "#d4679a"
+on_secondary = "#151020"
+tertiary = "#6b9dd4"
+on_tertiary = "#151020"
+error = "#f28b9b"
+on_error = "#151020"
+surface = "#151020"
+on_surface = "#e0d6f0"
+surface_variant = "#261d35"
+on_surface_variant = "#bdb0cf"
+outline = "#7a6f96"
+shadow = "#151020"
+hover = "#392b4b"
+on_hover = "#e0d6f0"
+
+[appearance.wallpaper]
+# Install separately; artist source: https://www.artstation.com/artwork/NR65d
+path = "/usr/local/share/backgrounds/hyprnew/glowing-forest-anato-finnstark.jpg"
+
+[clock]
+enabled = true
+position = "above-panel"
+time_format = "{:%H:%M}"
+date_format = "%A, %d. %B %Y"
+time_font_size = 48
+date_font_size = 14

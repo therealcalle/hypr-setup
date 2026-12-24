@@ -1,0 +1,98 @@
+[
+    {
+        "name": "Left 1: Undo",
+        "input_combination": [{"type": 1, "code": 256, "origin_hash": "c1558c1088de2d02f28d83813017b95b"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 183,
+        "mapping_type": "key_macro"
+    },
+    {
+        "name": "Left 2: Eraser",
+        "input_combination": [{"type": 1, "code": 257, "origin_hash": "c1558c1088de2d02f28d83813017b95b"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 184,
+        "mapping_type": "key_macro"
+    },
+    {
+        "name": "Left 3: Zoom in",
+        "input_combination": [{"type": 1, "code": 258, "origin_hash": "c1558c1088de2d02f28d83813017b95b"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 185,
+        "mapping_type": "key_macro"
+    },
+    {
+        "name": "Left 4: Zoom out",
+        "input_combination": [{"type": 1, "code": 259, "origin_hash": "c1558c1088de2d02f28d83813017b95b"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 186,
+        "mapping_type": "key_macro"
+    },
+    {
+        "name": "Left 5: Zoom 100%",
+        "input_combination": [{"type": 1, "code": 260, "origin_hash": "c1558c1088de2d02f28d83813017b95b"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 187,
+        "mapping_type": "key_macro"
+    },
+    {
+        "name": "Left 6: Rotate left",
+        "input_combination": [{"type": 1, "code": 261, "origin_hash": "c1558c1088de2d02f28d83813017b95b"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 188,
+        "mapping_type": "key_macro"
+    },
+    {
+        "name": "Left 7: Rotate right",
+        "input_combination": [{"type": 1, "code": 262, "origin_hash": "c1558c1088de2d02f28d83813017b95b"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 189,
+        "mapping_type": "key_macro"
+    },
+    {
+        "name": "Left 8: Reset rotation",
+        "input_combination": [{"type": 1, "code": 263, "origin_hash": "c1558c1088de2d02f28d83813017b95b"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 190,
+        "mapping_type": "key_macro"
+    },
+    {
+        "name": "Right 1: New paint layer",
+        "input_combination": [{"type": 1, "code": 304, "origin_hash": "c1558c1088de2d02f28d83813017b95b"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 191,
+        "mapping_type": "key_macro"
+    },
+    {
+        "name": "Right 2: Delete layer",
+        "input_combination": [{"type": 1, "code": 305, "origin_hash": "c1558c1088de2d02f28d83813017b95b"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 192,
+        "mapping_type": "key_macro"
+    },
+    {
+        "name": "Right 3: Next layer",
+        "input_combination": [{"type": 1, "code": 306, "origin_hash": "c1558c1088de2d02f28d83813017b95b"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 193,
+        "mapping_type": "key_macro"
+    },
+    {
+        "name": "Right 4: Previous layer",
+        "input_combination": [{"type": 1, "code": 307, "origin_hash": "c1558c1088de2d02f28d83813017b95b"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 194,
+        "mapping_type": "key_macro"
+    }
+]

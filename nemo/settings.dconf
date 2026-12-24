@@ -1,0 +1,5 @@
+[window-state]
+start-with-menu-bar=false
+
+[plugins]
+disabled-actions=['mount-archive.nemo_action']
