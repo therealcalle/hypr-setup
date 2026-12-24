@@ -33,14 +33,14 @@ curses for the terminal interface. CachyOS normally supplies `paru`; it is
 required if selected AUR packages are missing. The tool never installs an AUR
 helper behind your back or runs the installer/AUR builds as root.
 
-Once this project has its own published Git repository, first-install usage is:
+For a fresh installation, ensure the `git` and `python` packages are installed
+(normally already present), then run:
 
-1. Ensure the `git` and `python` packages are installed (normally already present).
-2. Clone **that new repository**, enter its folder, and run `./install`.
-
-The old `hyprinstall` repository still contains the old setup script: do not use
-its URL as though it already contains this tool. This project has not been
-published or committed automatically.
+```sh
+git clone https://github.com/therealcalle/hypr-setup.git
+cd hypr-setup
+./install
+```
 
 ## Components
 
