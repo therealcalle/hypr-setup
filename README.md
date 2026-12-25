@@ -56,6 +56,8 @@ cd hypr-setup
 Krita's selected extras enable G'MIC, SeExpr generator layers, HEIF images,
 MyPaint brushes and Python plugins. The `apps` component sets Krita's interface
 to English on its next start without changing the system or other apps' language.
+The `desktop` component makes Prism Launcher's main window tile by default;
+it does not install Prism Launcher.
 
 Hardware components require the explicitly named `drawing-desktop` profile;
 this is not a generic device configurator. The RGB profile is for the ASRock

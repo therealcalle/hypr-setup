@@ -4,6 +4,8 @@ import io
 import json
 import os
 from pathlib import Path
+import re
+import shutil
 import subprocess
 import tempfile
 import tomllib
@@ -45,6 +47,28 @@ class InstallerTests(unittest.TestCase):
     def desktop_plan(self):
         with patch.object(installer, "run", side_effect=self.mocked_read):
             return installer.build_plan(self.context, {"desktop"}, online=False)
+
+    @unittest.skipUnless(shutil.which("lua"), "requires Lua to inspect Hyprland rules")
+    def test_prism_main_window_tiles_without_tiling_dialogs(self):
+        plan = self.desktop_plan()
+        rule_file = self.context.config / "hypr/hyprnew/windowrules.lua"
+        change = next(change for change in plan.files if change.path == rule_file)
+        rule_file.parent.mkdir(parents=True, exist_ok=True)
+        rule_file.write_bytes(change.data)
+        script = """
+hl = { window_rule = function(rule)
+    if rule.tile then print(rule.match.class .. "\\t" .. rule.match.initial_title) end
+end }
+"""
+        output = subprocess.run(["lua", "-e", script, "--", str(rule_file)],
+                                check=True, capture_output=True, text=True).stdout.splitlines()
+        rules = [line.split("\t") for line in output]
+        def tiles(window_class, title):
+            return any(re.fullmatch(class_pattern, window_class) and re.fullmatch(title_pattern, title)
+                       for class_pattern, title_pattern in rules)
+        self.assertTrue(tiles("org.prismlauncher.PrismLauncher", "Prism Launcher 12.0.0"))
+        self.assertFalse(tiles("org.prismlauncher.PrismLauncher", "Add Instance"))
+        self.assertFalse(tiles("another.Launcher", "Prism Launcher 12.0.0"))
 
     def test_apps_plan_includes_missing_krita_features_only(self):
         extras = {"krita-plugin-gmic", "kseexpr", "libheif", "libmypaint", "python-pyqt6"}
