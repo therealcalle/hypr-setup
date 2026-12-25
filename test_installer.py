@@ -48,6 +48,33 @@ class InstallerTests(unittest.TestCase):
         with patch.object(installer, "run", side_effect=self.mocked_read):
             return installer.build_plan(self.context, {"desktop"}, online=False)
 
+    def test_desktop_removes_only_known_gaming_workspace_routes(self):
+        self.write("hypr/hyprland.lua",
+                   'require("config.variables")\nrequire("config.binds")\nrequire("config.windowrules")\n')
+        rules = self.write("hypr/config/windowrules.lua", '''\
+local gamingApps = "^(steam_app.*|gamescope)$"
+local gamingWorkspace = "name:gaming"
+hl.window_rule({ match = { content = "game" }, workspace = gamingWorkspace })
+hl.window_rule({ match = { xdg_tag = "^(.*game.*)$" }, workspace = gamingWorkspace, fullscreen_state = 2, content = "game", sync_fullscreen = true })
+hl.window_rule({ match = { class = gamingApps }, workspace = gamingWorkspace })
+hl.window_rule({ match = { class = "steam" }, float = true, center = true, workspace = gamingWorkspace })
+hl.window_rule({
+    match = { class = gamingApps },
+    float = true,
+    workspace        = gamingWorkspace,
+})
+''')
+        plan = self.desktop_plan()
+        change = next(change for change in plan.files if change.path == rules)
+        result = change.data.decode()
+        self.assertNotIn("gamingWorkspace", result)
+        self.assertNotIn('content = "game" }, workspace', result)
+        self.assertIn('fullscreen_state = 2, content = "game", sync_fullscreen = true', result)
+        self.assertIn('float = true, center = true', result)
+        self.assertEqual(installer.remove_gaming_workspace_routing(result), result)
+        with self.assertRaisesRegex(installer.SetupError, "Unrecognized gaming workspace"):
+            installer.remove_gaming_workspace_routing('local target = "name:gaming"')
+
     @unittest.skipUnless(shutil.which("lua"), "requires Lua to inspect Hyprland rules")
     def test_prism_main_window_tiles_without_tiling_dialogs(self):
         plan = self.desktop_plan()

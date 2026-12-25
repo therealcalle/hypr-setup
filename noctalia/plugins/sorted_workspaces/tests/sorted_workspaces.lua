@@ -103,6 +103,28 @@ answer(1, "workspaces")
 answer(1, "monitors")
 assert(state.snapshot.error == nil)
 
+jsonValues.workspaces[#jsonValues.workspaces + 1] = { type = "normal", name = "gaming", windows = 1 }
+subscription("createworkspace", "gaming")
+answer(1, "workspaces")
+answer(1, "monitors")
+assert(table.concat(state.snapshot.workspaces, ",") == "1,4,6,10", "named workspaces must not break numbered workspaces")
+jsonValues.monitors[1].activeWorkspace = { type = "normal", name = "gaming" }
+subscription("workspace", "gaming")
+answer(1, "workspaces")
+answer(1, "monitors")
+assert(state.snapshot.focused == "gaming" and table.concat(state.snapshot.workspaces, ",") == "1,6,10")
+jsonValues.monitors[1].activeWorkspace = { id = 4 }
+jsonValues.workspaces[#jsonValues.workspaces] = { type = "normal", name = "gaming" }
+subscription("workspace", "4")
+answer(1, "workspaces")
+answer(1, "monitors")
+assert(state.snapshot.error:find("window count", 1, true), "malformed named workspaces must still report errors")
+table.remove(jsonValues.workspaces)
+update()
+answer(1, "workspaces")
+answer(1, "monitors")
+assert(state.snapshot.error == nil)
+
 dofile(plugin .. "workspaces.luau")
 update()
 assert(#rendered.children == 4)

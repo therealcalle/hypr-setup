@@ -342,10 +342,33 @@ def hardware_check(selected, sysfs=Path("/sys")):
             raise SetupError("RGB profile requires the reviewed RAM bus with both SPD drivers bound")
 
 
+def remove_gaming_workspace_routing(text):
+    if "gamingWorkspace" not in text:
+        if "name:gaming" in text:
+            raise SetupError("Unrecognized gaming workspace rules; review them before installing")
+        return text
+    replacements = (
+        ('local gamingWorkspace = "name:gaming"\n', ""),
+        ('hl.window_rule({ match = { content = "game" }, workspace = gamingWorkspace })\n', ""),
+        ('hl.window_rule({ match = { class = gamingApps }, workspace = gamingWorkspace })\n', ""),
+        (', workspace = gamingWorkspace', ""),
+        ('    workspace        = gamingWorkspace,\n', ""),
+    )
+    for before, after in replacements:
+        text = text.replace(before, after)
+    if "gamingWorkspace" in text or "name:gaming" in text:
+        raise SetupError("Unrecognized gaming workspace rules; review them before installing")
+    return text
+
+
 def hypr_hooks(plan, context, selected):
     entry = context.config / "hypr/hyprland.lua"
     text = entry.read_text()
     if "desktop" in selected:
+        if 'require("config.windowrules")' in text:
+            rules = context.config / "hypr/config/windowrules.lua"
+            original_rules = rules.read_text()
+            plan.put(rules, remove_gaming_workspace_routing(original_rules))
         hook = 'require("hyprnew.apps")'
         if hook not in text:
             anchor = 'require("config.variables")'

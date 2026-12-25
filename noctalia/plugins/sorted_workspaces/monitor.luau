@@ -26,13 +26,20 @@ local function buildSnapshot(workspaces, monitors)
     local active = {}
     local focused
     for _, monitor in ipairs(monitors) do
-        if type(monitor.activeWorkspace) ~= "table" or type(monitor.activeWorkspace.id) ~= "number" then
+        local workspace = monitor.activeWorkspace
+        if type(workspace) ~= "table" or not (
+            type(workspace.id) == "number" or
+            (type(workspace.name) == "string" and workspace.name ~= "" and
+             (workspace.type == "normal" or workspace.type == "special"))
+        ) then
             return nil, "Monitor response is missing an active workspace"
         end
-        local id = monitor.activeWorkspace.id
-        active[id] = true
+        local id = workspace.id
+        if type(id) == "number" then
+            active[id] = true
+        end
         if monitor.focused then
-            focused = id
+            focused = id or workspace.name
         end
     end
 
@@ -42,10 +49,13 @@ local function buildSnapshot(workspaces, monitors)
 
     local visible = {}
     for _, workspace in ipairs(workspaces) do
-        if type(workspace.id) ~= "number" or type(workspace.windows) ~= "number" then
+        local named = type(workspace.name) == "string" and workspace.name ~= "" and
+            (workspace.type == "normal" or workspace.type == "special")
+        if (type(workspace.id) ~= "number" and not named) or type(workspace.windows) ~= "number" then
             return nil, "Workspace response is missing an ID or window count"
         end
-        if workspace.id > 0 and (workspace.windows > 0 or active[workspace.id]) then
+        if type(workspace.id) == "number" and workspace.id > 0 and
+            (workspace.windows > 0 or active[workspace.id]) then
             table.insert(visible, workspace.id)
         end
     end
