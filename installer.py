@@ -560,6 +560,22 @@ def build_plan(context, selected, *, machine=None, wallpaper=None, installed=(),
         plan.put(remapper / "config.json", json.dumps(current, indent=2) + "\n")
         plan.copy("tablet/Drawing pad.json",
                   remapper / "presets/HUION Huion Monitor Pen/Drawing pad.json")
+        shortcuts = context.config / "kritashortcutsrc"
+        before_shortcuts = shortcuts.read_text() if shortcuts.exists() else ""
+        parsed_shortcuts = configparser.ConfigParser(interpolation=None)
+        parsed_shortcuts.optionxform = str
+        parsed_shortcuts.read_string(before_shortcuts)
+        if parsed_shortcuts.has_section("Shortcuts"):
+            for action, keys in parsed_shortcuts["Shortcuts"].items():
+                if action != "view_toggle_reference_images" and any(
+                    key.strip().casefold() == "f12" for key in re.split(r"[;,]", keys)
+                ):
+                    raise SetupError(f"Krita shortcut F12 is already assigned to {action}; review shortcuts before installing")
+        existing_toggle = parsed_shortcuts.get("Shortcuts", "view_toggle_reference_images", fallback="")
+        updated_shortcuts = before_shortcuts if existing_toggle == "F12" else ini_patch(
+            before_shortcuts, {"Shortcuts": {"view_toggle_reference_images": "F12"}}
+        )
+        plan.put(shortcuts, updated_shortcuts)
         plan.copy("tablet/input-remapper-autoload.desktop",
                   context.config / "autostart/input-remapper-autoload.desktop")
         plan.copy("tablet/repair_huion_pad.py", system / "usr/local/libexec/hyprnew-repair-huion-pad",
@@ -569,6 +585,7 @@ def build_plan(context, selected, *, machine=None, wallpaper=None, installed=(),
         plan.commands.append(privileged_command("udevadm", "control", "--reload-rules"))
         plan.commands.append(privileged_command("systemctl", "enable", "input-remapper.service"))
         plan.notes.append("Tablet: service enabled for NEXT BOOT, not started now. Reboot when convenient and reconnect USB.")
+        plan.notes.append("The lower pen button sends F12 globally; Krita uses F12 to toggle reference images.")
         plan.notes.append("Magma Delete layer requires its account shortcut Shift+Delete; browser account data is not installed.")
     if "rgb" in selected:
         for source in ("OpenRGB.json", "Configuration.json", "profiles/BI.json"):

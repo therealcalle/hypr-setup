@@ -443,6 +443,36 @@ end }
         self.assertTrue(root_paths)
         self.assertTrue(all(path.is_relative_to(system) for path in root_paths))
 
+    def test_tablet_plan_installs_pen_mapping_and_preserves_krita_shortcuts(self):
+        shortcut = self.write("kritashortcutsrc", "[Shortcuts]\nother_action=Ctrl+Q\n")
+        plan = installer.build_plan(self.context, {"tablet"}, machine="drawing-desktop",
+                                    system=self.root / "system")
+        files = {change.path: change for change in plan.files}
+        parser = configparser.ConfigParser(interpolation=None)
+        parser.optionxform = str
+        parser.read_string(files[shortcut].data.decode())
+        self.assertEqual(dict(parser["Shortcuts"]),
+                         {"other_action": "Ctrl+Q", "view_toggle_reference_images": "F12"})
+        preset = self.context.config / "input-remapper-2/presets/HUION Huion Monitor Pen/Drawing pad.json"
+        mappings = json.loads(files[preset].data)
+        self.assertEqual(len(mappings), 13)
+        lower = next(mapping for mapping in mappings if mapping["input_combination"][0]["code"] == 332)
+        self.assertEqual((lower["target_uinput"], lower["output_type"], lower["output_code"]),
+                         ("keyboard", 1, 88))
+        self.assertEqual(len([mapping for mapping in mappings
+                              if mapping["input_combination"][0]["origin_hash"] !=
+                              lower["input_combination"][0]["origin_hash"]]), 12)
+        shortcut.write_text("[Shortcuts]\nview_toggle_reference_images=F12\n")
+        repeat = installer.build_plan(self.context, {"tablet"}, machine="drawing-desktop",
+                                      system=self.root / "system")
+        self.assertFalse(next(change for change in repeat.files if change.path == shortcut).changed)
+
+    def test_tablet_plan_rejects_existing_f12_shortcut_conflict(self):
+        self.write("kritashortcutsrc", "[Shortcuts]\nother_action=Ctrl+Q; F12\n")
+        with self.assertRaisesRegex(installer.SetupError, "F12 is already assigned to other_action"):
+            installer.build_plan(self.context, {"tablet"}, machine="drawing-desktop",
+                                 system=self.root / "system")
+
     def test_toml_preserves_unicode_dates_and_nested_source_arrays(self):
         original = tomllib.loads(
             'title="Cat \U0001f431"\nwhen=2026-12-24T18:00:00Z\n'

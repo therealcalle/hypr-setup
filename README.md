@@ -67,6 +67,10 @@ X870 Pro RS with the tested Corsair CMH64GX5M2B5200C40 kit. Hardware checks read
 sysfs metadata, not arbitrary HID/I2C registers. Installation does not run
 OpenRGB discovery, grab tablet input, or change lighting.
 
+The tablet preset maps the lower pen button to F12, which toggles reference
+images in Krita. F12 is sent globally, including outside Krita. The pen and
+its Input Remapper forwarding device are mapped to HDMI-A-1.
+
 The RGB one-shot applies the profile in two separate, sequential OpenRGB processes,
 then exits. This works around suspected OpenRGB 1.1 ASRock channel-swap handling:
 the driver caches hardware swap flags at detection, then clears the hardware flags

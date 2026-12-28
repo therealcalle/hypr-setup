@@ -94,5 +94,13 @@
         "output_type": 1,
         "output_code": 194,
         "mapping_type": "key_macro"
+    },
+    {
+        "name": "Pen lower button: Toggle Krita reference images",
+        "input_combination": [{"type": 1, "code": 332, "origin_hash": "d16bea63ba0c62a2f7588c1c445f320c"}],
+        "target_uinput": "keyboard",
+        "output_type": 1,
+        "output_code": 88,
+        "mapping_type": "key_macro"
     }
 ]
